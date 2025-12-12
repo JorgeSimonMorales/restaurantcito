@@ -1,0 +1,29 @@
+- Nombre de proyecto: Creando el Front-end de una tienda E.commerce
+
+- Descripción: La tienda debe como mínimo contener:
+    - una barra de navegación y links para navegar por la página
+    - listar los productos en tarjetas
+    - tener botones para comprar
+    - link a carro de compras 
+    - un footer con información de la tienda. 
+    - También debe crearse una página de descripción del producto
+
+- Tecnologías utilizadas
+    - HTML5
+    - CSS3 (Flexbox, Grid, Responsive Design)
+    - JavaScript
+    - Bootstrap 5
+    - Git & GitHub
+
+- Estructura del proyecto
+    index.html 
+    assets/
+        assets/css
+          assets/css/style.css     
+        assets/img
+            assets/css/foto producto1
+            assets/css/foto producto2
+            assets/css/foto producto3
+            ... 
+        assets/js 
+            assets/js/script.js

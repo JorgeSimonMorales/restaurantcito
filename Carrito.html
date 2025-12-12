@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="p-5">
+
+    <h1 class="mb-4">Carrito de Compras</h1>
+
+    <ul id="lista-carrito" class="list-group mb-4"></ul>
+
+    <h3>Total: $<span id="total"></span></h3>
+
+    <script>
+        let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+        const lista = document.getElementById("lista-carrito");
+        const total = document.getElementById("total");
+
+        function renderCarrito() {
+            lista.innerHTML = "";
+            let suma = 0;
+
+            carrito.forEach((item, index) => {
+                suma += item.precio * item.cantidad;
+
+                const li = document.createElement("li");
+                li.className = "list-group-item d-flex justify-content-between align-items-center";
+
+                li.innerHTML = `
+                    <strong>${item.nombre}</strong>
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-sm btn-secondary" onclick="cambiarCantidad(${index}, -1)">-</button>
+                        <span>${item.cantidad}</span>
+                        <button class="btn btn-sm btn-secondary" onclick="cambiarCantidad(${index}, 1)">+</button>
+
+                        <span>$${item.precio * item.cantidad}</span>
+
+                        <button class="btn btn-sm btn-danger" onclick="eliminar(${index})">X</button>
+                    </div>
+                `;
+
+                lista.appendChild(li);
+            });
+
+            total.textContent = suma;
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+        }
+
+        function cambiarCantidad(index, cambio) {
+            carrito[index].cantidad += cambio;
+
+            if (carrito[index].cantidad <= 0) {
+                carrito.splice(index, 1);
+            }
+
+            renderCarrito();
+        }
+
+        function eliminar(index) {
+            carrito.splice(index, 1);
+            renderCarrito();
+        }
+
+        renderCarrito();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* TIPOGRAFÍA */
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f5f7fa;
+}
+
+/* NAVBAR */
+.bg-azulito {
+    background-color: #071952;
+}
+
+.logo-chefcito {
+    width: 60px;
+    border-radius: 50%;
+}
+
+/* TITULOS */
+h1, h2, h5 {
+    letter-spacing: 1px;
+}
+
+/* CARDS */
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* BOTONES */
+.btn-primary {
+    background-color: #088395;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0a4d68;
+}
+
+.btn-success {
+    background-color: #16c47f;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #0f8f5b;
+}
+
+/* FOOTER */
+footer {
+    background-color: #071952;
+}
+
+/* ========================= */
+/* MODO OSCURO */
+/* ========================= */
+
+.dark-mode {
+    background-color: #0d1117;
+    color: #e6edf3;
+}
+
+.dark-mode .card {
+    background-color: #161b22;
+    color: #e6edf3;
+}
+
+.dark-mode .navbar,
+.dark-mode footer {
+    background-color: #000;
+}
+
+.dark-mode .modal-content {
+    background-color: #161b22;
+    color: #e6edf3;
+}
+
+.dark-mode .btn-primary {
+    background-color: #238636;
+}
+
+.dark-mode .btn-success {
+    background-color: #2ea043;
+}

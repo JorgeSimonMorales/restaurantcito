@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurantcito</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS PROPIO -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-azulito navbar-dark">
+        <div class="form-check form-switch ms-3">
+            <input class="form-check-input" type="checkbox" id="toggle-dark">
+        </div>
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img class="logo-chefcito" src="assets/img/chefcito.jpeg" alt="Logo Restaurantcito">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link fs-4" href="#">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fs-4" href="#platos">Nuestros Platos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fs-4" href="#contacto">Contacto</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fs-4 position-relative" href="carrito.html">
+                            Carrito 🛒
+                            <span id="contador-carrito" 
+                                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TITULO -->
+    <header class="container text-center my-5">
+        <h1 class="display-1 fw-bold">Restaurantcito</h1>
+        <p class="lead">Sabores caseros, frescos y deliciosos</p>
+    </header>
+
+    <!-- PRODUCTOS -->
+    <section id="platos" class="container mb-5">
+        <h2 class="text-center my-5 display-5 fw-semibold">Nuestros Platos</h2>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- BEBIDAS -->
+            <div class="col-10 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <img src="assets/img/bebidas.jpeg" class="card-img-top" alt="Bebidas">
+                    <div class="card-body">
+                        <h5 class="card-title">Bebidas</h5>
+                        <p class="card-text">Refrescos naturales, jugos y bebidas frías.</p>
+
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBebidas">
+                            Ver más
+                        </button>
+
+                        <button class="btn btn-success agregar-carrito" 
+                                data-producto="Bebidas Naturales" 
+                                data-precio="3990">
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLACIONES -->
+            <div class="col-10 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <img src="assets/img/colaciones.jpeg" class="card-img-top" alt="Colaciones">
+                    <div class="card-body">
+                        <h5 class="card-title">Colaciones</h5>
+                        <p class="card-text">Platos caseros listos para disfrutar.</p>
+
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalColaciones">
+                            Ver más
+                        </button>
+
+                        <button class="btn btn-success agregar-carrito" 
+                                data-producto="Colación Casera" 
+                                data-precio="5990">
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESAYUNOS -->
+            <div class="col-10 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <img src="assets/img/desayuno.jpeg" class="card-img-top" alt="Desayunos">
+                    <div class="card-body">
+                        <h5 class="card-title">Desayunos</h5>
+                        <p class="card-text">Opciones dulces y saladas para comenzar el día.</p>
+
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalDesayunos">
+                            Ver más
+                        </button>
+
+                        <button class="btn btn-success agregar-carrito" 
+                                data-producto="Desayuno Completo" 
+                                data-precio="4990">
+                            Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MODALES -->
+    <!-- Modal Bebidas -->
+    <div class="modal fade" id="modalBebidas" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Bebidas Naturales</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body d-flex gap-4">
+                    <img src="assets/img/bebidas.jpeg" class="img-fluid rounded" style="width: 40%;">
+                    <div>
+                        <p>Jugos frescos, smoothies y bebidas artesanales.</p>
+                        <p><strong>Precio:</strong> $3.990</p>
+
+                        <button class="btn btn-success agregar-carrito" 
+                                data-producto="Bebidas Naturales" 
+                                data-precio="3990">
+                            Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Colaciones -->
+    <div class="modal fade" id="modalColaciones" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Colaciones Caseras</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body d-flex gap-4">
+                    <img src="assets/img/colaciones.jpeg" class="img-fluid rounded" style="width: 40%;">
+                    <div>
+                        <p>Platos caseros listos para disfrutar.</p>
+                        <p><strong>Precio:</strong> $5.990</p>
+
+                        <button class="btn btn-success agregar-carrito" 
+                                data-producto="Colación Casera" 
+                                data-precio="5990">
+                            Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Desayunos -->
+    <div class="modal fade" id="modalDesayunos" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Desayuno Completo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body d-flex gap-4">
+                    <img src="assets/img/desayuno.jpeg" class="img-fluid rounded" style="width: 40%;">
+                    <div>
+                        <p>Opciones dulces y saladas para comenzar el día.</p>
+                        <p><strong>Precio:</strong> $4.990</p>
+
+                        <button class="btn btn-success agregar-carrito" 
+                                data-producto="Desayuno Completo" 
+                                data-precio="4990">
+                            Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MEDIOS DE PAGO -->
+    <section class="py-5 bg-azulito text-white d-none d-lg-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h2 class="display-6 fw-semibold">Medios de Pago</h2>
+            <div class="d-flex gap-4">
+                <i class="fa-brands fa-cc-visa fa-3x"></i>
+                <i class="fa-brands fa-cc-mastercard fa-3x"></i>
+                <i class="fa-brands fa-cc-amex fa-3x"></i>
+                <i class="fa-brands fa-cc-paypal fa-3x"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacto" class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row justify-content-between">
+
+                <div class="col-md-6 mb-4">
+                    <h5 class="fs-2 mb-4">Contacto y Ubicación</h5>
+                    <p><strong>Alfredo Linguini</strong></p>
+                    <p><i class="fa-solid fa-phone"></i> +56911111111</p>
+                    <p><i class="fa-solid fa-envelope"></i> contacto@restaurantcito.cl</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Calle Falsa 123</p>
+                </div>
+
+                <div class="col-md-5">
+                    <h5 class="fs-2 mb-4">Desarrollado por Curso 0044</h5>
+                    <div class="d-flex gap-4">
+                        <i class="fa-brands fa-square-github fa-3x"></i>
+                        <i class="fa-brands fa-linkedin fa-3x"></i>
+                        <i class="fa-solid fa-envelope fa-3x"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS PROPIO -->
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>
